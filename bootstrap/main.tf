@@ -12,7 +12,7 @@ provider "aws" {
 }
 
 resource "aws_s3_bucket" "terraform_state" {
-  bucket = "suchi_01_layer1_bucket"
+  bucket = "suchi-01-layer1-bucket"
 
   tags = {
     Name      = "Layer1 Terraform State"

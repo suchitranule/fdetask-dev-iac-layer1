@@ -1,6 +1,6 @@
 terraform {
   backend "s3" {
-    bucket  = "fde-dev-tfstate-2026"
+    bucket  = "suchi-01-layer1-bucket"
     key     = "dev/layer-1/terraform.tfstate"
     region  = "us-east-1"
     encrypt = true
