@@ -290,3 +290,22 @@ resource "local_sensitive_file" "bastion_private_key" {
   filename        = "${path.module}/cloudbinary-dev-jobportal.pem"
   file_permission = "0600"
 }
+
+#create ECR repo
+resource "aws_ecr_repository" "ui" {
+  name                 = "jobportal-ui"
+  image_tag_mutability = "MUTABLE"
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+}
+
+resource "aws_ecr_repository" "api" {
+  name                 = "jobportal-api"
+  image_tag_mutability = "MUTABLE"
+
+  image_scanning_configuration {
+    scan_on_push = true
+  }
+}
