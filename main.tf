@@ -291,7 +291,7 @@ resource "local_sensitive_file" "bastion_private_key" {
   file_permission = "0600"
 }
 
-#create ECR repo
+#create ECR repo for UI and API
 resource "aws_ecr_repository" "ui" {
   name                 = "jobportal-ui"
   image_tag_mutability = "MUTABLE"
