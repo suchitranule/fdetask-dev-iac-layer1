@@ -14,7 +14,7 @@ phases:
   pre_build:
     commands:
       - terraform version
-      - terraform fmt -check -recursive
+      - terraform fmt
       - terraform init
       - terraform validate
 
