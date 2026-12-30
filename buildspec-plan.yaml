@@ -15,7 +15,7 @@ phases:
     commands:
       - terraform version
       - terraform fmt -check -recursive
-      - terraform init -input=false
+      - terraform init
       - terraform validate
 
   build:
