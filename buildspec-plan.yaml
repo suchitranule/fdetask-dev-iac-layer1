@@ -5,12 +5,18 @@ phases:
   install:
     commands:
       - |
+        set -e
         TERRAFORM_VERSION="1.9.8"
-        apt-get update -y
-        apt-get install -y unzip
+
+        echo "Downloading Terraform..."
+
         curl -fsSLo /tmp/terraform.zip \
           "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
-        unzip -o /tmp/terraform.zip -d /usr/local/bin
+
+        unzip -o /tmp/terraform.zip -d /tmp/terraform
+
+        install -m 0755 /tmp/terraform/terraform /usr/local/bin/terraform
+
         terraform version
 
   pre_build:
