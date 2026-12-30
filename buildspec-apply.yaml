@@ -21,8 +21,7 @@ phases:
 
   build:
     commands:
-      - terraform apply -input=false -out=tfplan
-
+      - terraform apply 
 artifacts:
   files:
     - tfplan
