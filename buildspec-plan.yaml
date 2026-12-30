@@ -8,10 +8,12 @@ phases:
       - curl -fsSLo /tmp/terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
       - mkdir -p /tmp/terraform
       - unzip -o /tmp/terraform.zip -d /tmp/terraform
-      - echo "Terraform downloaded successfully"
+      - install -m 0755 /tmp/terraform/terraform /usr/local/bin/terraform
+      - terraform version
 
   pre_build:
     commands:
+      - terraform version
       - terraform fmt -check -recursive
       - terraform init -input=false
       - terraform validate
