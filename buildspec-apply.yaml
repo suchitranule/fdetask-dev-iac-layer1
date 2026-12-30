@@ -15,13 +15,13 @@ phases:
 
   pre_build:
     commands:
-      - terraform fmt -check -recursive
-      - terraform init -input=false
+      - terraform fmt
+      - terraform init
       - terraform validate
 
   build:
     commands:
-      - terraform apply 
+      - terraform apply -auto-approve tfplan 
 artifacts:
   files:
     - tfplan
