@@ -17,12 +17,16 @@ phases:
     commands:
       - terraform init
       - terraform validate
-      - echo "Current directory"
-      - pwd
-      - echo "Available source directories"
-      - printenv | grep CODEBUILD_SRC_DIR
-      - echo "Searching for tfplan"
-      - find . -name tfplan -type f
+      pre_build:
+  commands:
+    - echo "Checking primary source"
+    - ls -la "$CODEBUILD_SRC_DIR"
+
+    - echo "Checking BuildArtifact"
+    - ls -la "$CODEBUILD_SRC_DIR_BuildArtifact"
+
+    - echo "Searching both directories"
+    - find "$CODEBUILD_SRC_DIR" "$CODEBUILD_SRC_DIR_BuildArtifact" -name tfplan -type f
   build:
     commands:
       - terraform apply -input=false -auto-approve "$CODEBUILD_SRC_DIR_BuildArtifact/tfplan"
