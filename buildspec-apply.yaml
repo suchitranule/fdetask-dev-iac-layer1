@@ -4,27 +4,23 @@ version: 0.2
 phases:
   install:
     commands:
-      - |
-        TERRAFORM_VERSION="1.9.8"
-        apt-get update -y
-        apt-get install -y unzip curl
-        curl -fsSLo /tmp/terraform.zip \
-          "https://releases.hashicorp.com/terraform/${TERRAFORM_VERSION}/terraform_${TERRAFORM_VERSION}_linux_amd64.zip"
-        unzip -o /tmp/terraform.zip -d /usr/local/bin
-        terraform version
+      - TERRAFORM_VERSION=1.9.8
+      - curl -fsSLo /tmp/terraform.zip https://releases.hashicorp.com/terraform/1.9.8/terraform_1.9.8_linux_amd64.zip
+      - mkdir -p /tmp/terraform
+      - unzip -o /tmp/terraform.zip -d /tmp/terraform
+      - install -m 0755 /tmp/terraform/terraform /usr/local/bin/terraform
+      - terraform version
 
   pre_build:
     commands:
+      - echo "Checking Terraform source"
+      - ls -la "$CODEBUILD_SRC_DIR"
+      - echo "Checking Terraform plan"
+      - ls -l "$CODEBUILD_SRC_DIR_BuildArtifact/tfplan"
+      - cd "$CODEBUILD_SRC_DIR"
       - terraform init
       - terraform validate
-      - echo "Checking primary source"
-      - ls -la "$CODEBUILD_SRC_DIR"
 
-      - echo "Checking BuildArtifact"
-      - ls -la "$CODEBUILD_SRC_DIR_BuildArtifact"
-
-      - echo "Searching both directories"
-      - find "$CODEBUILD_SRC_DIR" "$CODEBUILD_SRC_DIR_BuildArtifact" -name tfplan -type f
   build:
     commands:
       - terraform apply -input=false -auto-approve "$CODEBUILD_SRC_DIR_BuildArtifact/tfplan"
