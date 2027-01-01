@@ -17,8 +17,12 @@ phases:
     commands:
       - terraform init
       - terraform validate
-      - ls -l tfplan
-
+      - echo "Current directory"
+      - pwd
+      - echo "Available source directories"
+      - printenv | grep CODEBUILD_SRC_DIR
+      - echo "Searching for tfplan"
+      - find . -name tfplan -type f
   build:
     commands:
-      - terraform apply -auto-approve tfplan
+      - terraform apply -input=false -auto-approve "$CODEBUILD_SRC_DIR_BuildArtifact/tfplan"
