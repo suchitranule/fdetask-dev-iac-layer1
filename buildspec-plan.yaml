@@ -20,7 +20,7 @@ phases:
 
   build:
     commands:
-      - terraform plan -input=false -out=tfplan
+      - terraform plan -destroy -input=false -out=tfplan
 
 artifacts:
   files:
